@@ -1,0 +1,9 @@
+// package a
+package a
+
+import "example.com/project/b"
+
+// package b
+package b
+
+import "example.com/project/a"

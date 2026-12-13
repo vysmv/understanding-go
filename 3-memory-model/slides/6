@@ -1,0 +1,8 @@
+var mu sync.RWMutex
+mu.RLock()
+//code
+mu.RUnlock()
+//or
+mu.Lock()
+//code
+mu.Unlock()
