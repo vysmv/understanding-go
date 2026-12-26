@@ -535,8 +535,8 @@ func main() {
 			mu.Lock()
 			fmt.Println("Write: start", counter)
 			counter++
-			fmt.Println("Write end:")
 			time.Sleep(time.Second)
+			fmt.Println("Write end:")
 
 			mu.Unlock()
 		}()
@@ -715,6 +715,10 @@ func main() {
 }
 ```
 Тут мы запускаем 10 горутин, и в каждой идёт вызов `once.Do(initialize)`. Но вызов `initialize` выполнится только один раз.
+
+Причём важно понимать, что остальные горутины, дошедшие до once.Do(initialize) во время выполнения initialize, будут ждать завершения её выполнения.
+
+Таким образом, когда любая из наших горутин продолжит выполнение после once.Do(initialize), мы будем уверены, что инициализация завершена и её результаты доступны этой горутине.
 
 Источники:
 - [The Go Memory Model](https://go.dev/ref/mem)
